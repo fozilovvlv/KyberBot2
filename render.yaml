@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: cybermind-bot
+    runtime: docker
+    plan: free
+    region: oregon
+    healthCheckPath: /health
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: DEBUG
+        value: "false"
+      - key: PORT
+        value: "8080"
+      - key: BOT_TOKEN
+        sync: false
+      - key: ADMIN_IDS
+        sync: false
+      - key: API_SECRET_KEY
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: WEBAPP_URL
+        sync: false
