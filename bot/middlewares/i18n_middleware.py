@@ -15,7 +15,8 @@ def load_locale(lang: str) -> dict:
     filepath = os.path.join(locale_dir, f"{lang}.json")
 
     if not os.path.exists(filepath):
-        filepath = os.path.join(locale_dir, "uz.json")  # Fallback
+        # Fallback to English if the requested language file is missing
+        filepath = os.path.join(locale_dir, "en.json")
 
     with open(filepath, encoding="utf-8") as f:
         return json.load(f)

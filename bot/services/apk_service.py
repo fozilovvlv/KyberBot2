@@ -1,13 +1,14 @@
-"""
-CyberMind Uz — APK Analyzer Service
-Ta'limiy APK xavfsizlik tahlili
-"""
+# """
+# CyberMind Uz — APK Analyzer Service
+# Ta'limiy APK xavfsizlik tahlili
+# """
+
 import zipfile
 import io
 import re
+import string
 from dataclasses import dataclass
 from typing import List
-
 
 # Xavfli ruxsatlar ro'yxati (ta'limiy maqsadda)
 DANGEROUS_PERMISSIONS = {
@@ -71,29 +72,25 @@ class APKService:
             with zipfile.ZipFile(io.BytesIO(file_data)) as apk:
                 # AndroidManifest.xml ni qidirish
                 if "AndroidManifest.xml" in apk.namelist():
-                    manifest = apk.read("AndroidManifest.xml")
-                    manifest_text = manifest.decode("utf-8", errors="ignore")
+                    manifest_bytes = apk.read("AndroidManifest.xml")
+                    # Binary XML ichidan matnli stringlarni ajratish (utf-8 va utf-16)
+                    manifest_text = self._extract_strings(manifest_bytes)
 
                     # Package name
-                    pkg_match = re.search(
-                        r'package="([^"]+)"', manifest_text
-                    )
+                    pkg_match = re.search(r'package=\"([^\"]+)\"', manifest_text)
                     if pkg_match:
                         package_name = pkg_match.group(1)
 
                     # Ruxsatlar
-                    permissions_found = re.findall(
-                        r'android\.permission\.(\w+)', manifest_text
-                    )
+                    permissions_found = re.findall(r'android\\.permission\\.(\\w+)', manifest_text)
                     total_permissions = len(set(permissions_found))
 
                     for perm in set(permissions_found):
                         if perm in DANGEROUS_PERMISSIONS:
                             desc, risk = DANGEROUS_PERMISSIONS[perm]
                             found_dangerous.append((perm, desc, risk))
-
         except Exception:
-            # ZIP ochib bo'lmasa, simulatsiya
+            # ZIP ochib bo'lmasa yoki manifestni o'qishda xatolik bo'lsa – simulatsiya
             pass
 
         # Xavf hisoblash
@@ -166,3 +163,20 @@ class APKService:
         else:
             fill_char = "🟥"
         return f"{fill_char * filled}{'⬜' * empty} {score}%"
+
+    def _extract_strings(self, data: bytes) -> str:
+        """Extract readable strings from binary AndroidManifest.xml.
+        Tries UTF-8 and UTF-16-LE decoding, removes null bytes, and keeps printable chars.
+        """
+        try:
+            text = data.decode('utf-8', errors='ignore')
+        except Exception:
+            text = ''
+        try:
+            text_utf16 = data.decode('utf-16-le', errors='ignore')
+        except Exception:
+            text_utf16 = ''
+        combined = text + ' ' + text_utf16
+        printable = set(string.printable)
+        cleaned = ''.join(ch for ch in combined if ch in printable)
+        return cleaned

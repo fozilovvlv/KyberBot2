@@ -69,6 +69,10 @@ class UserRepository:
         user = await self.get_by_id(user_id)
         return user.language if user else "uz"
 
+    async def get_all_active(self) -> List[User]:
+        result = await self.session.execute(select(User).where(User.is_active == True))
+        return result.scalars().all()  # Returns list of active User ORM objects
+
     async def get_xp(self, user_id: int) -> Optional[UserXP]:
         result = await self.session.execute(
             select(UserXP).where(UserXP.user_id == user_id)
