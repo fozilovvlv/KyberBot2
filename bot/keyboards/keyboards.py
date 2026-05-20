@@ -84,8 +84,8 @@ def get_confirm_keyboard(lang: str = "uz",
     return InlineKeyboardMarkup(
         inline_keyboard=[
             [
-                InlineKeyboardButton(text="✅ Ha", callback_data=confirm_data),
-                InlineKeyboardButton(text="❌ Yo'q", callback_data=cancel_data),
+                InlineKeyboardButton(text=t(lang, "btn_yes"), callback_data=confirm_data),
+                InlineKeyboardButton(text=t(lang, "btn_no"), callback_data=cancel_data),
             ]
         ]
     )

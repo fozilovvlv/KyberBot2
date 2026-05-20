@@ -106,5 +106,7 @@
   "admin_menu": "👑 <b>Admin Panel</b>\n\n👥 Users: {users}\n📝 Questions: {questions}",
   "admin_broadcast_prompt": "📢 Write a message to send to all users:",
   "admin_broadcast_confirm": "✅ Will send to {count} users. Confirm?",
-  "admin_broadcast_done": "✅ Message sent to {success} users ({failed} failed)."
+  "admin_broadcast_done": "✅ Message sent to {success} users ({failed} failed).",
+  "btn_yes": "✅ Yes",
+  "btn_no": "❌ No"
 }

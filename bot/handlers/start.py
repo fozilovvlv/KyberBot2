@@ -80,11 +80,8 @@ async def choose_language(callback: CallbackQuery, state: FSMContext,
 
     await user_repo.update_language(callback.from_user.id, chosen_lang)
 
-    lang_names = {"uz": "O'zbekcha 🇺🇿", "ru": "Русский 🇷🇺", "en": "English 🇬🇧"}
-    lang_name = lang_names.get(chosen_lang, "O'zbekcha")
-
     await callback.message.edit_text(
-        f"✅ Til tanlandi: {lang_name}\n\nSalomlamoqdamiz! 🎉",
+        t(chosen_lang, "language_set"),
         parse_mode="HTML",
     )
 

@@ -106,5 +106,7 @@
   "admin_menu": "👑 <b>Admin Panel</b>\n\n👥 Foydalanuvchilar: {users}\n📝 Savollar: {questions}",
   "admin_broadcast_prompt": "📢 Barcha foydalanuvchilarga yuboriladigan xabarni yozing:",
   "admin_broadcast_confirm": "✅ {count} ta foydalanuvchiga yuborilamiz. Tasdiqlaysizmi?",
-  "admin_broadcast_done": "✅ Xabar {success} ta foydalanuvchiga yuborildi ({failed} ta xato)."
+  "admin_broadcast_done": "✅ Xabar {success} ta foydalanuvchiga yuborildi ({failed} ta xato).",
+  "btn_yes": "✅ Ha",
+  "btn_no": "❌ Yo'q"
 }
